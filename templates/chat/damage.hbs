@@ -1,0 +1,167 @@
+<section class="rollcard flexcol">
+  {{#each results}}
+    <div class="result">
+      {{#if (and this.location (notEquals this.location "all"))}}
+        {{ localize (lookup @root.config.hitLocations this.location) }}:
+      {{/if}}
+      {{this.total}} {{modifier @root.bonus}}
+    </div>
+    
+    <h4>
+      <a data-action="editEffect" data-result-id="{{@index}}"
+        data-tooltip="{{ localize "KULT.Term.EditEffect" }}">
+        {{this.entangle}}
+        {{#if (equals @root.item.system.entangle "damage")}}/{{/if}}
+        {{#unless (or (equals @root.item.system.entangle "entangle") (equals @root.item.system.entangle "grip"))}}
+          {{this.effect}}
+        {{/unless}}
+        </a>
+    </h4>
+
+    <div class="quality">
+      {{ localize this.entangleQuality }}
+      {{#if (equals @root.item.system.entangle "damage")}}/{{/if}}
+
+      {{#unless (or (equals @root.item.system.entangle "entangle") (equals @root.item.system.entangle "grip"))}}
+        {{ localize this.quality }}
+        {{#if @root.item.system.br}}/ {{ localize this.secondaryQuality }}{{/if}}
+      {{/unless}}
+    </div>
+
+    {{#if (or (greater this.effect 0) (greater this.entangle 0))}}
+      <div class="flexrow">
+        {{#if @root.item.system.entangle}}
+          <button type="button" data-action="restrain"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}" 
+            data-effect="{{this.entangle}}"
+            data-wound="{{this.entangleCode}}"
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Entangle" }}">
+            {{#if (equals @root.item.system.entangle "grip")}}
+              {{ localize "KULT.Term.Grip" }}
+            {{else}}
+              {{ localize "KULT.Term.Entangle" }}
+            {{/if}}
+          </button>
+        {{/if}}
+        {{#unless (or (equals @root.item.system.entangle "entangle") (equals @root.item.system.entangle "grip"))}}
+          <button type="button" data-action="wound"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}" 
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            {{#unless @root.item}}
+              data-damage-type="{{@root.damageType}}"
+              data-lw="{{@root.lw}}"
+              data-sw="{{@root.sw}}"
+              data-fw="{{@root.fw}}"
+              {{#if @root.heavy}}data-heavy="true"{{/if}}
+            {{/unless}}
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.resultCode) "name") }}">
+            {{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.resultCode) "name") }}
+          </button>
+
+          <button type="button" data-action="wound" class="flex0"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}" 
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            data-multiplier="0.5"
+            {{#unless @root.item}}
+              data-damage-type="{{@root.damageType}}"
+              data-lw="{{@root.lw}}"
+              data-sw="{{@root.sw}}"
+              data-fw="{{@root.fw}}"
+              {{#if @root.heavy}}data-heavy="true"{{/if}}
+            {{/unless}}
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.halfResultCode) "name") }} ({{ localize "KULT.Term.HalfDamage" }})">
+            &frac12;
+          </button>
+
+          <button type="button" data-action="wound" class="flex0"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}" 
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            data-multiplier="2"
+            {{#unless @root.item}}
+              data-damage-type="{{@root.damageType}}"
+              data-lw="{{@root.lw}}"
+              data-sw="{{@root.sw}}"
+              data-fw="{{@root.fw}}"
+              {{#if @root.heavy}}data-heavy="true"{{/if}}
+            {{/unless}}
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.doubleResultCode) "name") }} ({{ localize "KULT.Term.DoubleDamage" }})">
+            x2
+          </button>
+        {{/unless}}
+      </div>
+
+      {{#if @root.item.system.br}}
+        <div class="flexrow">
+          <button type="button" data-action="wound"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}"
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            data-secondary="true"
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.secondaryResultCode) "name") }}">
+            {{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.secondaryResultCode) "name") }}
+          </button>
+
+          <button type="button" data-action="wound" class="flex0"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}"
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            data-secondary="true"
+            data-multiplier="0.5"
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.secondaryHalfResultCode) "name") }} ({{ localize "KULT.Term.HalfDamage" }})">
+            &frac12;
+          </button>
+
+          <button type="button" data-action="wound" class="flex0"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}"
+            data-effect="{{this.effect}}"
+            data-wound="{{this.resultCode}}"
+            data-secondary="true"
+            data-multiplier="2"
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.Inflict" }} {{ localize (lookup (lookup @root.config.conditionStates this.secondaryDoubleResultCode) "name") }} ({{ localize "KULT.Term.DoubleDamage" }})">
+            x2
+          </button>
+        </div>
+      {{/if}}
+
+      {{#if @root.showDefense}}
+        {{#unless (or @root.item.system.projectile)}}
+          <button type="button" data-action="parry"
+            data-item-uuid="{{@root.item.uuid}}"
+            data-actor-uuid="{{@root.actor._uuid}}" 
+            data-effect="{{this.effect}}"
+            data-bonus="{{@root.bonus}}"
+            {{#if this.location}}data-location="{{this.location}}"{{/if}}
+            {{#if @root.penetration}}data-penetration="{{@root.penetration}}"{{/if}}
+            data-tooltip="{{localize "KULT.Term.Dodge" }}{{#unless @root.item.system.rn}} / {{ localize "KULT.Term.Parry" }} / {{ localize "KULT.Term.Block" }}{{/unless}}">
+            {{localize "KULT.Term.Dodge" }}
+            {{#unless @root.item.system.rn}}/ {{ localize "KULT.Term.Parry" }} / {{ localize "KULT.Term.Block" }}{{/unless}}
+          </button>
+        {{/unless}}
+      {{/if}}
+    {{/if}}
+    {{#unless @last}}<hr />{{/unless}}
+  {{/each}}
+</section>

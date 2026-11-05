@@ -1,0 +1,35 @@
+<section class="details tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="flexcol wrapper">
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.Skills" }}</legend>
+
+      <div class="skills flexcol">
+        {{#each skillItems as |item id|}}
+          <div class="flexrow">
+            <div class="flex3">{{item.name}}</div>
+            {{#unless @root.document.parent}}
+              <a class="flex0" title="{{ localize "KULT.UI.Delete" }}" data-action="deleteSkill"
+                data-item-id="{{@index}}"><i class="fas fa-trash"></i></a>
+            {{/unless}}
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.BudoManeuvers" }}</legend>
+
+      <div class="maneuvers flexcol">
+        {{#each maneuverItems as |item id|}}
+          <div class="flexrow">
+            <div>{{item.name}}</div>
+            {{#unless @root.document.parent}}
+              <a class="flex0" title="{{ localize "KULT.UI.Delete" }}" data-action="deleteManeuver"
+                data-item-id="{{@index}}"><i class="fas fa-trash"></i></a>
+            {{/unless}}
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+  </div>
+<section>

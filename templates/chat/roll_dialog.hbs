@@ -1,0 +1,39 @@
+<div class="flexcol">
+  <div class="flexrow">
+    <img src="{{actor.img}}" alt="{{actor.name}}" width="60" class="flex0" />
+
+    {{#> formGroup name="KULT.Term.RollMode"}}
+      <select name="mode">
+        {{selectOptions modes selected="public" localize=true}}
+      </select>
+    {{/formGroup}}
+  </div>
+
+  <fieldset>
+    <legend>{{ localize "KULT.Term.Modifiers" }}</legend>
+
+    {{#unless weapon}}
+      {{#> formGroup name="KULT.Term.ModifierTo"}}
+        <select name="modType">
+          {{selectOptions config.modTypes localize=true selected=modType}}
+        </select>
+      {{/formGroup}}
+    {{/unless}}
+
+    {{#> formGroup name="KULT.Term.ManualModifier"}}
+      <input name="modifier" type="number" placeholder="0" />
+    {{/formGroup}}
+
+    {{#if allowLocation}}
+      {{#> formGroup name="KULT.Term.HitLocation"}}
+        <select name="location">
+          <option></option>
+          {{selectOptions config.hitLocations localize=true}}
+        </select>
+      {{/formGroup}}
+    {{/if}}
+    {{#if (or weapon terror)}}
+      {{ formGroup modifierSet name="modifiers" label="KULT.Term.Modifiers" localize=true }}
+    {{/if}}
+  </fieldset>
+</div>

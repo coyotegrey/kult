@@ -1,0 +1,25 @@
+<div class="{{type}}s flexcol">
+  <div class="grid">
+    <h5>{{ localize name }}</h5>
+
+    <div>{{total}}</div>
+
+    <a class="flex0" data-action="create" 
+      data-type="{{type}}"
+      data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize (concat "TYPES.Item." type) }}"
+      ><i class="fas fa-square-plus"></i></a>
+  </div>
+
+  <div class="items flexcol">
+    {{#each items as |item id|}}
+      <div class="grid item" draggable="true" data-item-uuid="{{item.uuid}}">
+        <img src="{{item.img}}" data-item-uuid="{{item.uuid}}"/>
+        <div data-tooltip="{{item.name}}">{{item.name}}</div>
+        <div>{{item.system.points}}</div>
+        
+        <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+          <i class="fa-solid fa-ellipsis-vertical"></i></a>
+      </div>
+    {{/each}}
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<section class="details tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="flexcol wrapper">
+    <fieldset class="flexcol">
+      <legend>{{ localize (concat "TYPES.Item." document.type) }} {{ localize tab.label }}</legend>
+
+      {{#> formGroup name="KULT.Term.Category" }}
+        {{ formInput systemFields.category value=system.category localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.Base" }}
+        {{ formInput systemFields.base value=system.base localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#unless system.baseDefault}}
+        {{#> formGroup name="KULT.Term.DefaultScore" }}
+          {{ formInput systemFields.defaultScore value=system.defaultScore classes="outlined" }}
+        {{/formGroup}}
+      {{/unless}}
+
+      {{#> formGroup name="KULT.Term.DefaultToBase" }}
+        {{ formInput systemFields.baseDefault value=system.baseDefault classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.Group" }}
+        {{ formInput systemFields.group value=system.group localize=true classes="outlined" }}
+      {{/formGroup}}
+    </fieldset>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+<section class="description tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="description">
+  {{#> formGroup name="KULT.Term.Quantity" }}
+    {{ formInput systemFields.quantity value=system.quantity classes="outlined" }}
+  {{/formGroup}}
+
+  <hr />
+
+  <div class="flexcol wrapper">
+    <fieldset>
+      {{ formInput
+        systemFields.description
+        value=system.description
+        enriched=enrichedDescription
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+  </div>
+</section>

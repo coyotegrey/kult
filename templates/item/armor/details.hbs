@@ -1,0 +1,29 @@
+<section class="details tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="flexcol wrapper">
+    {{#> equipment}}
+      <fieldset class="flexcol">
+        <legend>{{ localize "KULT.Term.Protection" }}</legend>
+
+        {{#> formGroup name="KULT.Term.FA" }}
+          {{ formInput systemFields.fa value=system.fa classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Mel" }}
+          {{ formInput systemFields.mel value=system.mel classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Fir" }}
+          {{ formInput systemFields.fir value=system.fir classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.ABC" }}
+          {{ formInput systemFields.abc value=system.abc classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Covers" }}
+          {{ formInput systemFields.covers value=system.covers localize=true classes="outlined" }}
+        {{/formGroup}}
+      </fieldset>
+    {{/equipment}}
+  </fieldset>
+</section>

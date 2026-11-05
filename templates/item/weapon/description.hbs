@@ -1,0 +1,39 @@
+<section class="description tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="description">
+  {{#> formGroup name="KULT.Term.Quantity" }}
+    {{ formInput systemFields.quantity value=system.quantity classes="outlined" }}
+  {{/formGroup}}
+
+  {{#if system.magazine.max}}
+    {{#> formGroup name="KULT.Term.Magazine"}}
+      <div class="flexrow">
+        {{ formInput
+          systemFields.magazine.fields.value
+          value=system.magazine.value
+          classes="outlined"
+        }}
+        <div class="flex0">/</div>
+        <div>{{system.magazine.max}}</div>
+      </div>
+    {{/formGroup}}
+  {{/if}}
+
+  {{#if system.projectile}}
+    {{#> formGroup name="KULT.Term.Ammunition" }}
+      {{ formInput systemFields.ammo value=system.ammo localize=true classes="outlined" }}
+    {{/formGroup}}
+  {{/if}}
+
+  <hr />
+
+  <div class="flexcol wrapper">
+    <fieldset>
+      {{ formInput
+        systemFields.description
+        value=system.description
+        enriched=enrichedDescription
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+  </div>
+</section>

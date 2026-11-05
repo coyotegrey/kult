@@ -1,0 +1,13 @@
+<div class="flexrow">
+  <label class="flex0">{{ localize label }}:</label>
+  <div class="hover-edit">
+    {{ formInput systemFields value=system }}
+    <div class="static">
+      {{#if display includeZero=true}}
+        {{ display }}
+      {{else if noneLabel}}
+        {{ localize "KULT.Term.None" }}
+      {{/if}}
+    </div>
+  </div>
+</div>

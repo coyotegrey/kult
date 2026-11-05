@@ -1,0 +1,27 @@
+<section>
+  <div class="wrapper flexcol">
+    {{#each config.accidents as |accident id|}}
+      <div class="flexrow">
+        <i class="{{this.icon}} flex0" data-tooltip="{{ localize accident.name }}"></i>
+        {{#each accident.types}}
+          <a data-action="accident" class="flex0"
+            data-name="{{ localize this.name }}"
+            {{#if this.location}}
+              data-next="hitLocation"
+              data-location-type="melee"
+            {{else}}
+              data-next="damage"
+              data-location="all"
+            {{/if}}
+            data-damage-type="{{this.damageType}}"
+            data-lw="{{this.lw}}"
+            data-sw="{{this.sw}}"
+            data-fw="{{this.fw}}"
+            data-bonus="{{this.bonus}}"
+            data-tooltip="{{ damageLine this }}"
+            >{{ localize this.name }}</a>
+        {{/each}}
+      </div>
+    {{/each}}
+  </div>
+</section>

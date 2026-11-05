@@ -1,0 +1,138 @@
+<section class="personal tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="personal">
+  <div class="flexrow"></div>
+  <div class="wrapper flexcol">
+    <div class="flexrow">
+      {{ formGroup
+        systemFields.personalData.fields.profession
+        label="KULT.Term.Profession"
+        value=system.personalData.profession
+        localize=true
+      }}
+
+      {{ formGroup
+        systemFields.personalData.fields.employer
+        label="KULT.Term.Employer"
+        value=system.personalData.employer
+        localize=true
+      }}
+    </div>
+
+    <div class="flexrow">
+      {{ formGroup systemFields.livingStandard value=system.livingStandard label="KULT.Term.LivingStandard" localize=true }}
+
+      {{#> formGroup name="KULT.Term.MonthlyIncome" }}
+        {{lookup (lookup livingStandards system.livingStandard) "income"}}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.NetAvailable" }}
+        {{lookup (lookup livingStandards system.livingStandard) "net"}}
+      {{/formGroup}}
+    </div>
+
+    <div class="flexrow">
+      {{#> formGroup name="KULT.Term.SavingsInvestments" }}
+        {{ localize (lookup (lookup livingStandards system.livingStandard) "savings") }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.CreditValue" }}
+        {{lookup (lookup livingStandards system.livingStandard) "credit"}}
+      {{/formGroup}}
+    </div>
+
+    {{#> formGroup name="KULT.Term.Home" }}
+      {{ localize (lookup (lookup livingStandards system.livingStandard) "home") }}
+    {{/formGroup}}
+
+    {{ formGroup
+      systemFields.personalData.fields.address
+      label="KULT.Term.Address"
+      value=system.personalData.address
+      localize=true
+    }}
+
+    <div class="flexrow">
+      {{ formGroup
+        systemFields.personalData.fields.height
+        label="KULT.Term.Height"
+        value=system.personalData.height
+        localize=true
+      }}
+
+      {{ formGroup
+        systemFields.personalData.fields.weight
+        label="KULT.Term.Weight"
+        value=system.personalData.weight
+        localize=true
+      }}
+
+      {{ formGroup
+        systemFields.personalData.fields.hairColor
+        label="KULT.Term.Hair"
+        value=system.personalData.hairColor
+        localize=true
+      }}
+
+      {{ formGroup
+        systemFields.personalData.fields.eyeColor
+        label="KULT.Term.Eyes"
+        value=system.personalData.eyeColor
+        localize=true
+      }}
+
+      {{ formGroup
+        systemFields.personalData.fields.age
+        label="KULT.Term.Age"
+        value=system.personalData.age
+        localize=true
+      }}
+    </div>
+
+    <div class="flexrow">
+      {{ formGroup
+        systemFields.personalData.fields.dateOfBirth
+        label="KULT.Term.DateOfBirth"
+        value=system.personalData.dateOfBirth
+        localize=true
+      }}
+      
+      {{ formGroup
+        systemFields.personalData.fields.placeOfBirth
+        label="KULT.Term.PlaceOfBirth"
+        value=system.personalData.placeOfBirth
+        localize=true
+      }}
+    </div>
+
+    {{ formGroup
+      systemFields.personalData.fields.family
+      label="KULT.Term.Family"
+      value=system.personalData.family
+      localize=true
+    }}
+
+    {{ formGroup
+      systemFields.personalData.fields.friendsEnemies
+      label="KULT.Term.FriendsEnemies"
+      value=system.personalData.friendsEnemies
+      localize=true
+    }}
+
+    {{ formGroup
+      systemFields.personalData.fields.personality
+      label="KULT.Term.Personality"
+      value=system.personalData.personality
+      localize=true
+    }}
+
+    <fieldset>
+      <legend>{{ localize "KULT.Term.Background" }}</legend>
+      {{ formInput
+        systemFields.description
+        value=system.description
+        enriched=enrichedDescription
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+  </div>
+</section>

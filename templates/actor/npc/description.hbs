@@ -1,0 +1,99 @@
+<section class="description tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="description">
+  <div class="wrapper flexcol">
+    {{#if (or displayFullNpc system.description)}}
+      <fieldset>
+        {{ formInput
+          systemFields.description
+          value=system.description
+          enriched=enrichedDescription
+          toggled=true
+          disabled=(not editable)
+        }}
+      </fieldset>
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.personality)}}
+      <fieldset>
+        <legend>{{ localize "KULT.Term.Personality" }}</legend>
+        {{ formInput
+          systemFields.personalData.fields.personality
+          value=system.personalData.personality
+          enriched=enrichedPersonality
+          toggled=true
+          disabled=(not editable)
+        }}
+      </fieldset>
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.height)}}
+      {{> npcField
+        label="KULT.Term.Height"
+        systemFields=systemFields.personalData.fields.height
+        system=system.personalData.height
+        display=system.personalData.height
+      }}
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.weight)}}
+      {{> npcField
+        label="KULT.Term.Weight"
+        systemFields=systemFields.personalData.fields.weight
+        system=system.personalData.weight
+        display=system.personalData.weight
+      }}
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.senses)}}
+      <fieldset>
+        <legend>{{ localize "KULT.Term.Senses" }}</legend>
+        {{ formInput
+          systemFields.personalData.fields.senses
+          value=system.personalData.senses
+          enriched=enrichedSenses
+          toggled=true
+          disabled=(not editable)
+        }}
+      </fieldset>
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.communication)}}
+      <fieldset>
+        <legend>{{ localize "KULT.Term.Communication" }}</legend>
+        {{ formInput
+          systemFields.personalData.fields.communication
+          value=system.personalData.communication
+          enriched=enrichedCommunication
+          toggled=true
+          disabled=(not editable)
+        }}
+      </fieldset>
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.home)}}
+      {{> npcField
+        label="KULT.Term.Home"
+        systemFields=systemFields.personalData.fields.home
+        system=system.personalData.home
+        display=system.personalData.home
+      }}
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.lifeExpectancy)}}
+      {{> npcField
+        label="KULT.Term.LifeExpectancy"
+        systemFields=systemFields.personalData.fields.lifeExpectancy
+        system=system.personalData.lifeExpectancy
+        display=system.personalData.lifeExpectancy
+      }}
+    {{/if}}
+
+    {{#if (or displayFullNpc system.personalData.numberEncountered)}}
+      {{> npcField
+        label="KULT.Term.NumberEncountered"
+        systemFields=systemFields.personalData.fields.numberEncountered
+        system=system.personalData.numberEncountered
+        display=system.personalData.numberEncountered
+      }}
+    {{/if}}
+  </div>
+</section>

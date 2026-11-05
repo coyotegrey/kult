@@ -1,0 +1,13 @@
+{
+  "name": "Whips and chains",
+  "type": "skill",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "category": "basic",
+    "base": "str",
+    "group": "Melee and Throwing weapons",
+    "score": 0,
+    "cost": 0
+  },
+  "folder": "hcObpgDCJCVH38ZM"
+}

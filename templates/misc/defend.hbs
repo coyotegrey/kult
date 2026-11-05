@@ -1,0 +1,34 @@
+<section class="dialog-content standard-form">
+  <div class="flexrow">
+    <img src="{{opponent.img}}" alt="{{opponent.name}}" width="60" class="flex0" />
+
+    {{#> formGroup name="KULT.Term.RollMode"}}
+      <select name="mode">
+        {{selectOptions modes selected=mode localize=true}}
+      </select>
+    {{/formGroup}}
+  </div>
+
+  <fieldset>
+    <legend>{{ localize "KULT.Term.Options" }}</legend>
+
+    {{#> formGroup name="KULT.Term.Skill"}}
+      <select name="skill">
+        {{selectOptions skills selected=skill localize=true}}
+      </select>
+    {{/formGroup}}
+
+    {{#if blocking}}
+      {{#> formGroup name="KULT.Term.BlockingLimb"}}
+        <select name="location">
+          {{selectOptions config.hitLocationsBlock selected=location localize=true}}
+        </select>
+      {{/formGroup}}
+    {{/if}}
+  </fieldset>
+
+  <footer class="form-footer">
+    <button type="button" data-action="cancel"><span>{{ localize "KULT.Term.Cancel" }}</span></button>
+    <button type="button" data-action="submit" autofocus="true"><span>{{ localize "KULT.Term.Roll" }}</span></button>
+  </footer>
+</section>

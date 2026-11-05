@@ -1,0 +1,76 @@
+<section class="skills tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="skills">
+  <div class="flexrow">
+    <div class="flexrow search">
+      <input type="search" name="search" class="search-skills outlined" placeholder="{{localize "KULT.Term.Search"}}">
+    </div>
+    {{#if sortSkillsAlpha}}
+      <button type="button" class="icon fa-solid fa-arrow-down-a-z flex0" data-action="skillSortToggle" 
+        data-tooltip="{{ localize "KULT.Message.SortScore" }}" />
+    {{else}}
+      <button type="button" class="icon fa-solid fa-arrow-down-wide-short flex0" data-action="skillSortToggle" 
+        data-tooltip="{{ localize "KULT.Message.SortAlpha" }}" />
+    {{/if}}
+    {{#if displayFullSkills}}
+      <button type="button" class="icon fa-solid fa-eye flex0" data-action="skillToggle" 
+        data-tooltip="{{ localize "KULT.Message.HideSkills" }}" />
+    {{else}}
+      <button type="button" class="icon fa-solid fa-eye-slash flex0" data-action="skillToggle" 
+        data-tooltip="{{ localize "KULT.Message.DisplaySkills" }}" />
+    {{/if}}
+    {{#if editMode}}
+      <button type="button" class="icon fa-solid fa-lock-open flex0" data-action="editToggle" 
+        data-tooltip="{{ localize "KULT.Term.Lock" }}" />
+    {{else}}
+      <button type="button" class="icon fa-solid fa-lock flex0" data-action="editToggle" 
+        data-tooltip="{{ localize "KULT.Term.Unlock" }}" />
+    {{/if}}
+  </div>
+
+  {{> "templates/generic/tab-navigation.hbs" tabs=skillTabs}}
+
+  <div class="wrapper flexcol">
+    {{#> skills dataCategory="basic" tab="skills_basic" skills=basicSkills count=basicSkillsCount }}{{/skills}}
+    
+    {{#> skills dataCategory="general" tab="skills_general" skills=generalSkills count=generalSkillsCount }}{{/skills}}
+    
+    {{#if settings.ma}}
+      {{#> skills dataCategory="ma" tab="skills_ma" skills=maSkills count=maSkillsCount }}
+        <div class="flexrow">
+          <h5>{{ localize "KULT.Term.MartialArts" }}</h5>
+
+          <a class="flex0" data-action="create" 
+            data-type="martialArt"
+            data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize "TYPES.Item.martialArt" }}"
+            ><i class="fas fa-square-plus"></i></a>
+        </div>
+
+        <div class="items flexcol martial-arts">
+          {{#each martialArts as |item id|}}
+            <div class="grid item" draggable="true" data-item-uuid="{{item.uuid}}">
+              <div>{{item.name}}</div>
+              <div class="tags">
+                <div class="tag">{{ localize (lookup (lookup @root.config.maExpertises item.system.expertise) "name") }}</div>
+              </div>
+              <div>{{ modifier item.system.damageBonus }}</div>
+
+              <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+                <i class="fa-solid fa-ellipsis-vertical"></i></a>
+            </div>
+          {{/each}}
+        </div>
+
+        {{#if system.kiForcesAllowed}}
+          {{> traits
+            type="kiForce"
+            name="KULT.Term.KiForces"
+            items=kiForces
+          }}
+        {{/if}}
+      {{/skills}}
+    {{/if}}
+
+    {{#if settings.magic}}
+      {{#> skills dataCategory="magic" tab="skills_magic" skills=magicSkills count=magicSkillsCount }}{{/skills}}
+    {{/if}}
+  </div>
+</section>

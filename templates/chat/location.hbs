@@ -1,0 +1,41 @@
+<section class="rollcard flexcol">
+  {{#each results}}
+    <div class="result">{{this.total}}: {{ localize this.quality }}</div>
+    {{#unless @last}}<hr />{{/unless}}
+  {{/each}}
+  
+  {{#if item}}
+    <button type="button" data-action="damageRoll"
+      data-item-uuid="{{item.uuid}}"
+      data-actor-uuid="{{actor._uuid}}" 
+      data-location="{{location}}"
+      data-hits="{{hits}}"
+      {{#if bonus}}data-bonus="{{bonus}}"{{/if}}
+      {{#if penetration}}data-penetration="{{penetration}}"{{/if}}
+      data-tooltip="{{ damageLine wounds }}">
+      {{#if (greater hits 1)}}
+        {{ localize "KULT.Term.DamageEffects" }} ({{hits}})
+      {{else}}
+        {{ localize "KULT.Term.DamageEffect" }}
+      {{/if}}
+    </button>
+  {{else}}
+    <button type="button" data-action="damage"
+      data-label="{{name}}"
+      data-location="{{location}}"
+      data-hits="{{hits}}"
+      data-damage-type="{{damageType}}"
+      data-lw="{{this.lw}}"
+      data-sw="{{this.sw}}"
+      data-fw="{{this.fw}}"
+      {{#if bonus}}data-bonus="{{bonus}}"{{/if}}
+      {{#if penetration}}data-penetration="{{penetration}}"{{/if}}
+      data-tooltip="{{ damageLine wounds }}">
+      {{#if (greater hits 1)}}
+        {{ localize "KULT.Term.DamageEffects" }} ({{hits}})
+      {{else}}
+        {{ localize "KULT.Term.DamageEffect" }}
+      {{/if}}
+    </button>
+  {{/if}}
+</section>

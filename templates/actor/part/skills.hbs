@@ -1,0 +1,80 @@
+<section class="flexcol tab {{lookup (lookup skillTabs tab) "cssClass"}}" data-group="skillTabs" data-tab="{{tab}}">
+  {{> @partial-block }}
+  
+  {{#unless count}}
+    
+    <div class="flexrow">
+      {{#if (equals dataCategory "ma")}}
+        <h6>{{ localize (lookup config.skillCategories dataCategory) }} {{ localize "KULT.Term.Skills" }}</h6>
+      {{else}}
+        <h5>{{ localize (lookup config.skillCategories dataCategory) }}</h5>
+      {{/if}}
+      <a class="flex0" data-action="create" 
+        data-type="skill"
+        data-category="{{dataCategory}}"
+        data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize (lookup config.skillCategories dataCategory) }} {{ localize "TYPES.Item.skill" }}"
+        ><i class="fas fa-square-plus"></i></a>
+    </div>
+  
+  {{else}}
+    {{#each skills as |category cat_id|}}
+      <div class="skills flexcol">
+        {{#each category.groups as |group id|}}
+          {{#unless (empty category.groups)}}
+            <div class="flexrow">
+              {{#if (equals id "0")}}
+                <h5>{{ localize category.label }}</h5>
+              {{else}}
+                <h6>{{id}}</h6>
+              {{/if}}
+              <a class="flex0" data-action="create" 
+                data-type="skill"
+                data-category="{{../../dataCategory}}"
+                {{#if (equals ../../dataCategory "general")}}
+                  data-base="{{cat_id}}"
+                {{else if (equals ../../dataCategory "magic")}}
+                  data-base="ego"
+                {{/if}}
+                {{#unless (or (and @first and @last) (equals id "0"))}}data-group="{{id}}"{{/unless}}
+                data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize (lookup @root.config.skillCategories ../../dataCategory) }} {{ localize "TYPES.Item.skill" }}"
+                ><i class="fas fa-square-plus"></i></a>
+            </div>
+          {{/unless}}
+
+          {{#unless (empty category.groups)}}
+            <div class="columns">
+              {{#each group as |item id|}}
+                <div class="grid item{{#if (greater item.system.score item.system.baseScore)}} over-base{{/if}}"
+                  {{#unless @root.editMode}}draggable="true"{{/unless}} data-item-uuid="{{item.uuid}}">
+                  <div data-tooltip="{{item.name}}">{{item.name}}</div>
+                  <div class="tags">
+                    {{#unless (equals item.system.base "none")}}
+                      <div class="tag" data-tooltip="{{item.system.baseScore}}">{{ localize (lookup (lookup @root.config.abilities item.system.base) "abbr") }}</div>
+                    {{/unless}}
+                  </div>
+
+                  {{#if @root.editMode}}
+                    {{ formInput
+                      item.system.schema.fields.score 
+                      name=(concat "item_" item._id ".system.score")
+                      value=item.system.score
+                    }}
+                  {{else}}
+                    <button type="button" data-action="itemRoll" class="flex0"
+                      data-item-uuid="{{item.uuid}}"
+                      data-tooltip="{{item.name}} {{ localize "KULT.Term.Throw" }}"
+                      >{{item.system.score}}
+                    </button>
+                  {{/if}}
+
+                  <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+                    <i class="fa-solid fa-ellipsis-vertical"></i></a>
+                </div>
+              {{/each}}
+            </div>
+          {{/unless}}
+        {{/each}}
+      </div>
+    {{/each}}
+  {{/unless}}
+</section>

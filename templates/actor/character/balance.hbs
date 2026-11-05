@@ -1,0 +1,75 @@
+<section class="balance tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="balance">
+  <h5>{{ localize "KULT.Term.MentalBalance" }}</h5>
+
+  <div class="flexrow">
+    {{#> formGroup name="KULT.Term.Advantages" }}
+      {{system.mentalBalance.advantages}}
+    {{/formGroup}}
+    
+    <div class="flex0">-</div>
+    
+    {{#> formGroup name="KULT.Term.Disadvantages" }}
+      {{system.mentalBalance.disadvantages}}
+    {{/formGroup}}
+
+    {{#if settings.powers}}
+      <div class="flex0">-</div>
+      
+      {{#> formGroup name="KULT.Term.Limitations" }}
+        {{system.mentalBalance.limitations}}
+      {{/formGroup}}
+    {{/if}}
+
+    <div class="flex0">+</div>
+
+    {{ formGroup
+      systemFields.mentalBalance.fields.changes
+      label="KULT.Term.Changes"
+      value=system.mentalBalance.changes
+      localize=true
+    }}
+    <div class="flex0">=</div>
+
+    {{#> formGroup name="KULT.Term.Total" }}
+      {{system.mentalBalance.total}}
+    {{/formGroup}}
+  </div>
+
+  <div class="wrapper flexcol">
+    {{> traits
+      type="darkSecret"
+      name="KULT.Term.DarkSecrets"
+      items=darkSecrets
+    }}
+    
+    {{> traits
+      type="disadvantage"
+      name="KULT.Term.Disadvantages"
+      items=disadvantages
+      total=system.mentalBalance.disadvantages
+    }}
+
+    {{> traits
+      type="advantage"
+      name="KULT.Term.Advantages"
+      items=advantages
+      total=system.mentalBalance.advantages
+    }}
+
+    {{#if settings.powers}}
+      {{> traits
+        type="limitation"
+        name="KULT.Term.Limitations"
+        items=limitations
+        total=system.mentalBalance.limitations
+      }}
+
+      {{> traits
+        type="power"
+        name="KULT.Term.Powers"
+        items=powers
+        total=system.mentalBalance.powers
+      }}
+    {{/if}}
+  </div>
+</section>

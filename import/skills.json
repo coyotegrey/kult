@@ -1,0 +1,937 @@
+[
+  {
+    "name": "Acrobatics",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Disarm",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Lightning attack",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Break grip",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Break weapon",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Circle cut",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Circle kick",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Flying kick",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Iaido",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Combine",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Soften attack",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Knock out",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Strangling grip",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Tiger leap",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Tiger paw",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Evasion",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Uppercut",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Whirlwind",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Dancing",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Parachuting",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Falling technique",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Craft",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Sport",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Play instrument",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Scuba diving",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Change targets",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Weapon maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Double shot",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Weapon maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Feint",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Weapon maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Combine",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Weapon maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Quick draw",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "agl",
+      "group": "Weapon maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Flying kick",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "str",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Knock out",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "str",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Tiger paw",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "str",
+      "group": "Budo maneuvers"
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Astrology",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Bugging",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Accounting and book keeping",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Kiai",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Computers",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Electronics",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "First Aid",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Poisons and drugs",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Hypnosis",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Information retrieval",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Cryptography",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Cooking",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Meditation",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Numerology",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Motor mechanics",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Occultism",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Parapsychology",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Radio communications",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Seamanship",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Written report",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Languages",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Demolition",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Security systems",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Pictorial arts",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Estimate value",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Man of the world",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Survival",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "ego",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Diplomacy",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Etiquette",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Seduction",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Interrogation",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Disguise",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Net of contacts",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Riding",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Singing",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Acting",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Fortune telling",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Rhetoric",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "cha",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Forensics",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Photography",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Forgery",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Burglary",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Drive vehicle",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Piloting",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Shadow",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Gambling",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Night Combat",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "per",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Two-handed combat",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "none",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Humanities scholarship",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "edu",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Medicine",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "edu",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Natural science",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "edu",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  },
+  {
+    "name": "Social science",
+    "type": "skill",
+    "img": "icons/svg/book.svg",
+    "system": {
+      "type": "general",
+      "base": "edu",
+      "group": ""
+    },
+    "folder": "pvlyrAYI5MCCIoYo"
+  }
+]

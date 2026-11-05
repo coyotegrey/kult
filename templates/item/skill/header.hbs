@@ -1,0 +1,35 @@
+<header class="flexrow">
+  <img class="flex0" src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{ localize "KULT.Term.Edit" }}">
+
+  <div class="flexcol">
+    {{ formInput document.schema.fields.name value=document.name }}
+
+    <div class="tags">
+      {{#if system.category}}
+        <div class="tag">{{ localize (lookup config.skillCategories system.category) }}</div>
+      {{/if}}
+
+      {{#if system.base}}
+        <div class="tag">{{ localize (lookup (lookup config.abilities system.base) "long") }}</div>
+      {{/if}}
+      
+      {{#if system.group}}
+        <div class="tag">{{system.group}} {{system.spell.lr}}</div>
+      {{/if}}
+
+      {{#if system.spell.endurance}}
+        <div class="tag">{{system.spell.endurance}} {{ localize "KULT.Term.Endurance" }}</div>
+      {{/if}}
+
+      {{#if system.spell.duration}}
+        <div class="tag">{{system.spell.duration}}</div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if document.parent}}
+    <a data-action="delete" class="flex0"
+      data-tooltip="{{ localize "KULT.Term.Delete" }}"
+      ><i class="fas fa-trash"></i></a>
+  {{/if}}
+</header>

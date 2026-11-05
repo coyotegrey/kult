@@ -1,0 +1,27 @@
+<section class="description tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="description">
+  {{#if document.parent}}
+
+    {{#> formGroup name="KULT.Term.Expertise" }}
+      {{ formInput systemFields.expertise value=system.expertise localize=true classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.DamageBonus" }}
+      {{ modifier system.damageBonus }}
+    {{/formGroup}}
+  
+    <hr />
+
+  {{/if}}
+
+  <div class="flexcol wrapper">
+    <fieldset>
+      {{ formInput
+        systemFields.description
+        value=system.description
+        enriched=enrichedDescription
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+  </div>
+</section>

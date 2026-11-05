@@ -1,0 +1,349 @@
+<section class="body tab {{tab.cssClass}}" data-group="primary" data-tab="body">
+  <div class="wrapper flexcol">
+    <div class="grid">
+      <img src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{ localize "KULT.Term.Edit" }}">
+
+      <fieldset>
+        <div class="stats grid">
+          {{#each system.abilities as |ability id|}}
+            <div class="flexcol">
+              <button type="button" data-action="roll"
+                data-label="{{ localize (lookup (lookup @root.config.abilities id) "long") }} {{ localize "KULT.Term.Throw" }} ({{ability.total}})"
+                data-score="{{ability.total}}"
+                data-tooltip="{{ localize (lookup (lookup @root.config.abilities id) "long") }} {{ localize "KULT.Term.Throw" }}"
+                >{{ localize (lookup (lookup @root.config.abilities id) "abbr") }}</button>
+              {{#if @root.actor.isToken}}
+                <div class="hover-edit">
+                  {{ formInput
+                    (lookup (lookup (lookup @root.systemFields.abilities.fields id) "fields") "base")
+                    value=ability.base
+                  }}
+                  <div class="static">{{ability.total}}</div>
+                </div>
+              {{else}}
+                {{ formInput
+                  (lookup (lookup (lookup @root.systemFields.abilities.fields id) "fields") "formula")
+                  value=ability.formula
+                }}
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="flexrow">
+      <div class="flexrow">
+        <label class="flex0">
+          <a data-action="terrorThrow">{{ localize "KULT.Term.TerrorThrow" }}</a>:
+        </label>
+        <div class="hover-edit">
+          {{ formInput systemFields.terror value=system.terror }}
+          <div class="static">{{ modifier system.terror }}</div>
+        </div>
+      </div>
+
+      {{#if @root.actor.isToken}}
+        {{> npcField
+          label="KULT.Term.MentalBalance"
+          systemFields=systemFields.mentalBalance.fields.total
+          system=system.mentalBalance.total
+          display=(modifier system.mentalBalance.total)
+        }}
+      {{else}}
+        {{> npcField
+          label="KULT.Term.MentalBalance"
+          systemFields=systemFields.mentalBalance.fields.formula
+          system=system.mentalBalance.formula
+          display=system.mentalBalance.formula
+        }}
+      {{/if}}
+
+      <div class="flexrow">
+        <label class="flex0">{{ localize "KULT.Term.Endurance" }}:</label>
+        {{#if system.settings.infiniteEndurance}}
+          <div>{{ localize "KULT.Term.Infinite" }}</div>
+        {{else}}
+          <div class="flexrow tight">
+            <div class="hover-edit">
+              {{ formInput systemFields.endurance.fields.value value=system.endurance.value }}
+              <div class="static">{{system.endurance.value}}</div>
+            </div>
+            <div class="flex0">/</div>
+            <div class="hover-edit">
+              {{ formInput systemFields.endurance.fields.max value=system.endurance.max }}
+              <div class="static">{{system.endurance.max}}</div>
+            </div>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="flexrow">
+      {{> npcField
+        label="KULT.Term.LoadCapacity"
+        systemFields=systemFields.loadCapacity
+        system=system.loadCapacity
+        display=(weight system.loadCapacity)
+      }}
+
+      {{> npcField
+        label="KULT.Term.Movement"
+        systemFields=systemFields.movement
+        system=system.movement
+        display=(length system.movement)
+      }}
+
+      <div {{#if system.actions.wounds}}class="warning"{{/if}}>
+        {{> npcField
+          label="KULT.Term.Actions"
+          systemFields=systemFields.actions.fields.base
+          system=system.actions.base
+          display=(actionLabel system.actions.total)
+        }}
+      </div>
+    </div>
+
+    <div class="flexrow">
+      <div class="flexrow">
+        <label class="flex0">
+          <a data-action="roll" data-formula="initiative">{{ localize "KULT.Term.InitiativeBonus" }}</a>:
+        </label>
+        <div class="hover-edit">
+          {{ formInput systemFields.initiative value=system.initiative }}
+          <div class="static">{{ modifier system.initiative }}</div>
+        </div>
+      </div>
+
+      {{> npcField
+        label="KULT.Term.DamageBonus"
+        systemFields=systemFields.damageBonus
+        system=system.damageBonus
+        display=(modifier system.damageBonus)
+      }}
+
+      {{> npcField
+        label="KULT.Term.NaturalArmor"
+        systemFields=systemFields.armor.fields.natural
+        system=system.armor.natural
+        display=system.armor.natural
+        noneLabel=true
+      }}
+    </div>
+
+    <fieldset>
+      {{#if system.settings.damageCapacity.special}}
+        <legend>{{ localize "KULT.Term.DamageCapacity" }}: {{ localize "KULT.Term.Special" }}</legend>
+        {{ formInput
+          systemFields.settings.fields.damageCapacity.fields.capacityDetails
+          value=system.settings.damageCapacity.capacityDetails
+          enriched=enrichedCapacityDetails
+          toggled=true
+          disabled=(not editable)
+        }}
+      {{else}}
+        {{> npcDamageCapacity type="scr" spec=systemFields.damageCapacity.fields.scr field=system.damageCapacity.scr label="KULT.Term.Scratches" }}
+        {{> npcDamageCapacity type="lw" spec=systemFields.damageCapacity.fields.lw field=system.damageCapacity.lw label="KULT.Term.Light" }}
+        {{> npcDamageCapacity type="sw" spec=systemFields.damageCapacity.fields.sw field=system.damageCapacity.sw label="KULT.Term.Serious" }}
+        {{> npcDamageCapacity type="fw" spec=systemFields.damageCapacity.fields.fw field=system.damageCapacity.fw label="KULT.Term.Fatal" }}
+      {{/if}}
+    </fieldset>
+
+    {{#if (or displayFullNpc skills.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Skills" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="skill"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each npcSkills as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>
+          <a data-action="itemRoll" 
+            data-item-uuid="{{item.uuid}}"
+            data-tooltip="{{item.name}} {{ localize "KULT.Term.Throw" }}"
+            >{{item.system.score}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc weapons.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.AttackModes" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="weapon"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each weapons as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>
+
+          <a data-action="itemRoll" 
+            data-item-uuid="{{item.uuid}}"
+            {{#if item.system.projectile}}
+              {{#if (and item.system.auto (equals item.system.fireMode "salvo"))}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.LongSalvo" }}"
+              {{else if (and item.system.auto (equals item.system.fireMode "burst"))}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.ShortBurst" }}"
+              {{else}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.SingleShot" }}"
+              {{/if}}
+            {{else}}
+              data-tooltip="{{item.name}} {{ localize "KULT.Term.Attack" }}"
+            {{/if}}>
+            {{#if (or (equals item.system.fireMode "burst") (equals item.system.fireMode "salvo"))}}
+              {{item.system.autoScore}}
+            {{else}}
+              {{item.system.score}}
+            {{/if}}
+          </a>
+
+          {{#if item.system.auto}}
+            <a data-action="autoToggle"
+              data-item-uuid="{{item.uuid}}"
+              {{#if (equals item.system.fireMode "salvo")}}
+                data-tooltip="{{localize "KULT.Term.LongSalvo"}}">
+                <i class="fa-regular fa-circle-a"></i>
+              {{else if (equals item.system.fireMode "burst")}}
+                data-tooltip="{{localize "KULT.Term.ShortBurst"}}">
+                <i class="fa-regular fa-circle-3"></i>
+              {{else}}
+                data-tooltip="{{localize "KULT.Term.SingleShot"}}">
+                <i class="fa-regular fa-circle-1"></i>
+              {{/if}}
+            </a>
+          {{/if}}
+
+          <a data-action="damageRoll" 
+            data-item-uuid="{{item.uuid}}"
+            data-bonus="{{item.system.damageBonus}}"
+            data-tooltip="{{ damageLine item.system.wounds }}"
+            >{{ modifier item.system.damageBonus }}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc (or armor.length equipment.length))}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Equipment" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="equipment"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each armor as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},
+          {{/unless}}{{/each}}{{#each equipment as |item id|}}{{#if @root.armor.length}},{{/if}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc magic.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Magic" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="skill"
+          data-category="magic"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each magic as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>
+          <a data-action="itemRoll" 
+            data-item-uuid="{{item.uuid}}"
+            data-tooltip="{{item.name}} {{ localize "KULT.Term.Throw" }}"
+            >{{item.system.score}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc limitations.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Limitations" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="limitation"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each limitations as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc powers.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Powers" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="power"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each powers as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc darkSecrets.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.DarkSecrets" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="darkSecret"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each darkSecrets as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc advantages.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Advantages" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="advantage"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each advantages as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or displayFullNpc disadvantages.length)}}
+      <div class="flexrow">
+        <h6>{{ localize "KULT.Term.Disadvantages" }}</h6>
+
+        <a class="flex0" data-action="create" 
+          data-type="disadvantage"
+          data-tooltip="{{ localize "KULT.Term.Create" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+      <div>
+        {{#each disadvantages as |item id|}}
+          <a data-action="edit" draggable="true" data-item-uuid="{{item.uuid}}">{{item.name}}</a>{{#unless @last}},{{/unless}}
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+</section>

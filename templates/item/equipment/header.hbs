@@ -1,0 +1,43 @@
+<header class="flexrow">
+  <img class="flex0" src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{ localize "KULT.Term.Edit" }}">
+
+  <div class="flexcol">
+    {{ formInput document.schema.fields.name value=document.name }}
+
+    <div class="flexrow">
+      <div class="tags">
+        {{#if system.availability}}
+          <div class="tag">{{ localize "KULT.Term.Availability" }} {{system.availability}}</div>
+        {{/if}}
+
+        {{#if system.li}}
+          <div class="tag">{{ localize (lookup config.li system.li) }}</div>
+        {{/if}}
+        
+        {{#if system.consumable}}
+          <div class="tag">{{ localize "KULT.Term.Consumable" }}</div>
+        {{/if}}
+
+        {{#if system.length}}
+          <div class="tag">{{ itemLength system.length }}</div>
+        {{/if}}
+
+        {{#if system.weight}}
+          <div class="tag">{{ weight system.weight }}</div>
+        {{/if}}
+      </div>
+
+      {{#if system.cost}}
+        <div class="flex0">
+          <i class="fa-sharp fa-regular fa-money-bill-1"></i>
+          {{ cost system.cost }}
+        </div>
+      {{/if}}
+    </div>
+
+  {{#if document.parent}}
+    <a data-action="delete" class="flex0"
+      data-tooltip="{{ localize "KULT.Term.Delete" }}"
+      ><i class="fas fa-trash"></i></a>
+  {{/if}}
+</header>

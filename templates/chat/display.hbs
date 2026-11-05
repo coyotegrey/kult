@@ -1,0 +1,243 @@
+<section class="item flexcol">
+  {{#unless (equals item.type "skill")}}
+    {{#if item.img}}<img src="{{item.img}}" />{{/if}}
+  {{/unless}}
+
+  <div class="itemcard flexcol">
+    <h4>{{item.name}}</h4>
+
+    {{#if enrichedDescription}}
+      <details>
+        <summary>{{ localize "KULT.Term.More" }}</summary>
+        {{{enrichedDescription}}}
+      </details>
+    {{/if}}
+
+    {{#if (equals item.type "weapon")}}
+
+      <div class="flexrow">
+        {{#if item.system.availability}}
+          {{#> formGroup name="KULT.Term.Ava" }}
+            {{item.system.availability}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.caliber}}
+          {{#> formGroup name="KULT.Term.Cal" }}
+            {{item.system.caliber}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.magazine.max}}
+          {{#> formGroup name="KULT.Term.Mag" }}
+            {{item.system.magazine.value}}/{{item.system.magazine.max}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.length}}
+          {{#> formGroup name="KULT.Term.Len" }}
+            {{ length item.system.length }}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+
+      <div class="flexrow">
+        {{#if item.system.weight}}
+          {{#> formGroup name="KULT.Term.Wt" }}
+            {{ weight item.system.weight }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.li}}
+          {{#> formGroup name="KULT.Term.LI" }}
+            <div class="abbr">{{item.system.li}}</div>
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.cost}}
+          {{#> formGroup name="KULT.Term.Cost" }}
+            {{ cost item.system.cost }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.mf}}
+          {{#> formGroup name="KULT.Term.MF" }}
+            {{item.system.mf}}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+
+      {{#if item.system.wounds.fw}}
+        <div class="flexrow">
+          {{#> formGroup name="KULT.Term.Scr" }}
+            {{ scr item.system.wounds }}
+          {{/formGroup}}
+
+          {{#> formGroup name="KULT.Term.LW" }}
+            {{ lw item.system.wounds }}
+          {{/formGroup}}
+
+          {{#> formGroup name="KULT.Term.SW" }}
+            {{ sw item.system.wounds }}
+          {{/formGroup}}
+
+          {{#> formGroup name="KULT.Term.FW" }}
+            {{ fw item.system.wounds }}
+          {{/formGroup}}
+        </div>
+      {{/if}}
+
+      <div class="flexrow">
+        {{#if item.system.rn}}
+          {{#> formGroup name="KULT.Term.Rn" }}
+            {{ length item.system.rn }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.load}}
+          {{#> formGroup name="KULT.Term.Load" }}
+            {{item.system.load}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if (and item.system.str item.system.agl)}}
+          {{#> formGroup name="KULT.Term.SA" }}
+            {{item.system.str}}/{{item.system.agl}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.br}}
+          {{#> formGroup name="KULT.Term.BR" }}
+            {{ length item.system.br }}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+    
+    {{else if (equals item.type "armor")}}
+
+      <div class="flexrow">
+        {{#if item.system.availability}}
+          {{#> formGroup name="KULT.Term.Ava" }}
+            {{item.system.availability}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.weight}}
+          {{#> formGroup name="KULT.Term.Wt" }}
+            {{ weight item.system.weight }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.cost}}
+          {{#> formGroup name="KULT.Term.Cost" }}
+            {{ cost item.system.cost }}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+
+      <div class="flexrow">
+        {{#if item.system.fa}}
+          {{#> formGroup name="KULT.Term.FA" }}
+            {{item.system.fa}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.mel}}
+          {{#> formGroup name="KULT.Term.Mel" }}
+            {{item.system.mel}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.fir}}
+          {{#> formGroup name="KULT.Term.Fir" }}
+            {{item.system.fir}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.abc}}
+          {{#> formGroup name="KULT.Term.ABC" }}
+            {{item.system.abc}}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+
+      {{#if item.system.covers}}
+        {{#> formGroup name="KULT.Term.Covers" }}
+          {{ coverage item.system.covers }}
+        {{/formGroup}}
+      {{/if}}
+      
+    {{else if (equals item.type "equipment")}}
+
+      <div class="flexrow">
+        {{#if item.system.availability}}
+          {{#> formGroup name="KULT.Term.Ava" }}
+            {{item.system.availability}}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.length}}
+          {{#> formGroup name="KULT.Term.Len" }}
+            {{ length item.system.length }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.weight}}
+          {{#> formGroup name="KULT.Term.Wt" }}
+            {{ weight item.system.weight }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.li}}
+          {{#> formGroup name="KULT.Term.LI" }}
+            <div class="abbr">{{item.system.li}}</div>
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.cost}}
+          {{#> formGroup name="KULT.Term.Cost" }}
+            {{ cost item.system.cost }}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+    
+    {{else if (or (equals item.type "disadvantage") (equals item.type "advantage"))}}
+
+      <div class="flexrow">
+        {{#if item.system.points}}
+          {{#> formGroup name="KULT.Term.Points" }}
+            {{item.system.points}}
+          {{/formGroup}}
+        {{/if}}
+    
+    {{else if (equals item.type "skill")}}
+
+      <div class="flexrow">
+        {{#if item.system.category}}
+          {{#> formGroup name="KULT.Term.Category" }}
+            {{ localize (lookup config.skillCategories item.system.category) }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.base}}
+          {{#> formGroup name="KULT.Term.Base" }}
+            {{ localize (lookup config.skillBases item.system.base) }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if item.system.score}}
+          {{#> formGroup name="KULT.Term.Score" }}
+            {{item.system.score}}
+          {{/formGroup}}
+        {{/if}}
+      </div>
+
+      {{#if item.system.group}}
+        {{#> formGroup name="KULT.Term.Group" }}
+          {{item.system.group}}
+        {{/formGroup}}
+      {{/if}}
+    
+    {{/if}}
+  </div>
+</section>

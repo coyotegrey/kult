@@ -1,0 +1,49 @@
+<section class="settings tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="settings">
+  <div class="wrapper flexcol">
+    <h5>{{ localize "KULT.Term.Settings" }}</h5>
+
+    <div>
+      <div class="flexrow">
+        <label>{{ localize "KULT.Settings.DisplayQuickbar.Name" }}</label>
+        <a class="flex0" data-action="toggleSetting"
+          data-section="quickbar"
+          data-tooltip="{{ localize "KULT.Settings.DisplayQuickbar.Hint" }}"
+          ><i class="fas {{#if settings.quickbar}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+      </div>
+      <div>{{ localize "KULT.Settings.DisplayQuickbar.Hint" }}</div>
+    </div>
+
+    <div>
+      <div class="flexrow">
+        <label>{{ localize "KULT.Settings.DisplayMartialArts.Name" }}</label>
+        <a class="flex0" data-action="toggleSetting"
+          data-section="ma"
+          data-tooltip="{{ localize "KULT.Settings.DisplayMartialArts.Hint" }}"
+          ><i class="fas {{#if settings.ma}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+      </div>
+      <div>{{ localize "KULT.Settings.DisplayMartialArts.Hint" }}</div>
+    </div>
+
+    <div>
+      <div class="flexrow">
+        <label>{{ localize "KULT.Settings.DisplayMagic.Name" }}</label>
+        <a class="flex0" data-action="toggleSetting"
+          data-section="magic"
+          data-tooltip="{{ localize "KULT.Settings.DisplayMagic.Hint" }}"
+          ><i class="fas {{#if settings.magic}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+      </div>
+      <div>{{ localize "KULT.Settings.DisplayMagic.Hint" }}</div>
+    </div>
+
+    <div>
+      <div class="flexrow">
+        <label>{{ localize "KULT.Settings.DisplayPowers.Name" }}</label>
+        <a class="flex0" data-action="toggleSetting"
+          data-section="powers"
+          data-tooltip="{{ localize "KULT.Settings.DisplayPowers.Hint" }}"
+          ><i class="fas {{#if settings.powers}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+      </div>
+      <div>{{ localize "KULT.Settings.DisplayPowers.Hint" }}</div>
+    </div>
+  </div>
+</section>

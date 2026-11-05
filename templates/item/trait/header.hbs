@@ -1,0 +1,15 @@
+<header class="flexrow">
+  <img class="flex0" src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{ localize "KULT.Term.Edit" }}">
+
+  <div class="flexcol">
+    {{ formInput document.schema.fields.name value=document.name }}
+
+    <div class="tags"></div>
+  </div>
+
+  {{#if document.parent}}
+    <a data-action="delete" class="flex0"
+      data-tooltip="{{ localize "KULT.Term.Delete" }}"
+      ><i class="fas fa-trash"></i></a>
+  {{/if}}
+</header>

@@ -1,0 +1,94 @@
+<header class="flexcol">
+  <div class="noise-overlay"></div>
+  <div class="vignette"></div>
+
+  <div class="masking-tape"></div>
+  <div class="polaroid">
+    <img class="flex0" src="{{document.img}}" data-action="editImage" data-edit="img" alt="{{ localize "KULT.Term.Edit" }}">
+    <div class="caption">
+      {{ formInput document.schema.fields.name value=document.name }}
+      {{ formInput systemFields.archetype value=system.archetype placeholder=(localize "KULT.Term.Archetype") }}
+    </div>
+  </div>
+  <style>
+    .polaroid .caption input:first-child {
+      font-size: {{captionSize}}px;
+    }
+    .polaroid .caption input:last-child {
+      font-size: {{subCaptionSize}}px;
+    }
+  </style>
+
+  <fieldset>
+    <div class="stats grid">
+      {{#each system.abilities as |ability id|}}
+        <div class="flexcol">
+          <button type="button" data-action="roll"
+            data-label="{{ localize (lookup (lookup @root.config.abilities id) "long") }} {{ localize "KULT.Term.Throw" }} ({{ability.total}})"
+            data-score="{{ability.total}}"
+            data-tooltip="{{ localize (lookup (lookup @root.config.abilities id) "long") }} {{ localize "KULT.Term.Throw" }}"
+            >{{ localize (lookup (lookup @root.config.abilities id) "abbr") }}</button>
+          <div class="hover-edit">
+            {{ formInput
+              (lookup (lookup (lookup @root.systemFields.abilities.fields id) "fields") "base")
+              value=ability.base
+            }}
+            <div class="static">{{ability.total}}</div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  </fieldset>
+
+  {{> ekg bpm=conditionBpm color=conditionColor }}
+
+  <div>
+    {{> damageCapacity type="scr" field=system.damageCapacity.scr label="KULT.Term.Scratches" }}
+    {{> damageCapacity type="lw" field=system.damageCapacity.lw label="KULT.Term.Light" }}
+    {{> damageCapacity type="sw" field=system.damageCapacity.sw label="KULT.Term.Serious" }}
+    {{> damageCapacity type="fw" field=system.damageCapacity.fw label="KULT.Term.Fatal" }}
+  </div>
+
+  <div class="secondary grid">
+    {{#> formGroup name="KULT.Term.Load"}}
+      {{ weight system.loadCapacity }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.Move"}}
+      {{ length system.movement }}
+    {{/formGroup}}
+
+    {{#if system.actions.wounds}}
+      {{#> formGroup name="KULT.Term.Actions" classes="warning" }}
+        {{actionLabel system.actions.total}}
+      {{/formGroup}}
+    {{else}}
+      {{#> formGroup name="KULT.Term.Actions" }}
+        {{actionLabel system.actions.total}}
+      {{/formGroup}}
+    {{/if}}
+
+    <a data-action="roll" data-formula="initiative">
+      {{#> formGroup name="KULT.Term.Initiative"}}
+        {{modifier system.initiative}}
+      {{/formGroup}}
+    </a>
+
+    {{#> formGroup name="KULT.Term.Damage"}}
+      {{modifier system.damageBonus}}
+    {{/formGroup}}
+
+    {{#if system.settings.infiniteEndurance}}
+      {{#> formGroup name="KULT.Term.Endurance"}}
+        {{ localize "KULT.Term.Infinite" }}
+      {{/formGroup}}
+    {{else}}
+      {{ formGroup systemFields.endurance value=system.endurance label="KULT.Term.Endurance" localize=true }}
+    {{/if}}
+  </div>
+
+  <div class="flexrow">
+    {{ formGroup systemFields.heroPoints value=system.heroPoints label="KULT.Term.HeroPoints" localize=true }}
+    {{ formGroup systemFields.xp value=system.xp label="KULT.Term.Experience" localize=true }}
+  </div>
+</header>

@@ -1,0 +1,31 @@
+<div class="flexcol">
+  <fieldset class="flexcol">
+    <legend>{{ localize (concat "TYPES.Item." document.type) }} {{ localize tab.label }}</legend>
+
+    {{#> formGroup name="KULT.Term.Availability" }}
+      {{ formInput systemFields.availability value=system.availability classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.LicensedIllegal" }}
+      {{ formInput systemFields.li value=system.li localize=true classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.Cost" }}
+      {{ formInput systemFields.cost value=system.cost classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.Length" }}
+      {{ formInput systemFields.length value=system.length classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.Weight" }}
+      {{ formInput systemFields.weight value=system.weight classes="outlined" }}
+    {{/formGroup}}
+
+    {{#> formGroup name="KULT.Term.Consumable" }}
+      {{ formInput systemFields.consumable value=system.consumable classes="outlined" }}
+    {{/formGroup}}
+  </fieldset>
+
+  {{> @partial-block }}
+</div>

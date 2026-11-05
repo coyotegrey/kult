@@ -1,0 +1,112 @@
+<section class="rollcard flexcol {{resultCss}}">
+  <div class="result">
+    {{total}}
+    {{#if total2}}({{total2}}){{/if}}
+    {{#if score}}vs. {{score}}{{/if}}
+  </div>
+  {{#if perfect}}<div class="perfect">{{ localize "KULT.Term.Perfect" }}</div>{{/if}}
+  {{#if disaster}}<div class="disaster">{{ localize "KULT.Term.Disaster" }}</div>{{/if}}
+
+  {{#if modifiers.length}}
+    <div class="modifiers">
+      {{#each modifiers}}
+        <div class="flexrow">
+          {{#if @first}}
+            <div>{{this.number}}</div>
+          {{else if this.multiple}}
+            <div>*{{this.number}}</div>
+          {{else}}
+            <div>{{ modifier this.number }}</div>
+          {{/if}}
+          <div>{{ localize this.label }}</div>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#unless weapon}}
+    <h4>
+      <a data-action="editEffect"
+        data-tooltip="{{ localize "KULT.Term.EditEffect" }}"
+        >{{effect}}</a>
+    </h4>
+  {{/unless}}
+  
+  {{#if score}}
+    <div class="quality">{{ localize quality }}</div>
+    {{#if success}}
+      {{#if (and weapon item)}}
+        {{#if parry}}
+
+          <button type="button" data-action="damageRoll"
+            data-item-uuid="{{item.uuid}}"
+            data-actor-uuid="{{actor._uuid}}"
+            data-old-effect="{{oldEffect}}"
+            data-parry="true"
+            {{#if penetration}}data-penetration="{{penetration}}"{{/if}}
+            {{#if location}}data-location="{{location}}"{{/if}}
+            data-tooltip="{{ localize "KULT.Term.ParryEffect" }}">
+            {{ localize "KULT.Term.ParryEffect" }}
+          </button>
+
+        {{else if location}}
+
+          <div class="flexrow">
+            {{#if item.system.br}}
+              <button data-action="blast" class="flex0" data-item-uuid="{{item.uuid}}">
+                <i class="fa-solid fa-location-crosshairs"></i>
+              </button>
+            {{/if}}
+
+            <button type="button" data-action="damageRoll"
+              data-item-uuid="{{item.uuid}}"
+              data-actor-uuid="{{actor._uuid}}"
+              {{#if damage}}
+                data-damage="{{damage}}"
+                data-old-effect="{{oldEffect}}"
+                data-bonus="-{{effect}}"
+              {{else}}
+                data-bonus="{{bonus}}"
+              {{/if}}
+              {{#if penetration}}data-penetration="{{penetration}}"{{/if}}
+              {{#if location}}data-location="{{location}}"{{/if}}
+              data-tooltip="{{ damageLine item.system.wounds }}">
+              {{ localize "KULT.Term.DamageEffect" }}
+            </button>
+          </div>
+            
+        {{else}}
+
+          <button type="button" data-action="hitLocation"
+            data-item-uuid="{{item.uuid}}"
+            data-actor-uuid="{{actor._uuid}}" 
+            data-hits="{{hits}}"
+            {{#if bonus}}data-bonus="{{bonus}}"{{/if}}
+            {{#if penetration}}data-penetration="{{penetration}}"{{/if}}>
+            {{#if (greater hits 1) }}
+              {{ localize "KULT.Term.HitLocations" }} ({{hits}})
+            {{else}}
+              {{ localize "KULT.Term.HitLocation" }}
+            {{/if}}
+          </button>
+
+        {{/if}}
+      {{/if}}
+    {{/if}}
+  {{/if}}
+  {{#if (and weapon item.system.consumable)}}
+    <button type="button" data-action="discard"
+      data-item-uuid="{{item.uuid}}"
+      data-actor-uuid="{{actor._uuid}}"
+      >
+      {{ localize "KULT.Term.Discard" }} {{item.name}}
+    </button>
+  {{else if item.system.spell.endurance}}
+    <button type="button" data-action="spendEndurance"
+      data-item-uuid="{{item.uuid}}"
+      data-actor-uuid="{{actor._uuid}}"
+      >
+      {{ localize "KULT.Message.SpendEndurance" cost=item.system.spell.enduranceSkill }}
+    </button>
+  {{/if}}
+</section>

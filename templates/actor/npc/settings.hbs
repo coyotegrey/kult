@@ -1,0 +1,33 @@
+<section class="settings tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="settings">
+  <div class="wrapper flexcol">
+    <h6>{{ localize "KULT.Term.Settings" }}</h6>
+
+    <div class="flexrow">
+      <label>{{ localize "KULT.Settings.DisplayFullNpc.Name" }}</label>
+      <a class="flex0" data-action="fullSheetToggle"
+        data-tooltip="{{ localize "KULT.Settings.DisplayFullNpc.Hint" }}"
+        ><i class="fas {{#if displayFullNpc}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+    </div>
+    <div>{{ localize "KULT.Settings.DisplayFullNpc.Hint" }}</div>
+
+    <div class="flexrow">
+      <label>{{ localize "KULT.Settings.InfiniteEndurance.Name" }}</label>
+      {{ formInput
+        systemFields.settings.fields.infiniteEndurance
+        value=system.settings.infiniteEndurance
+        classes="flex0"
+      }}
+    </div>
+    <div>{{ localize "KULT.Settings.InfiniteEndurance.Hint" }}</div>
+
+    <div class="flexrow">
+      <label>{{ localize "KULT.Settings.SpecialDamageCapacity.Name" }}</label>
+      {{ formInput
+        systemFields.settings.fields.damageCapacity.fields.special
+        value=system.settings.damageCapacity.special
+        classes="flex0"
+      }}
+    </div>
+    <div>{{ localize "KULT.Settings.SpecialDamageCapacity.Hint" }}</div>
+  </div>
+</section>

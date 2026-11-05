@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Army helmet (steel)",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "0",
+      "weight": 1.1,
+      "cost": 50,
+      "fa": 10,
+      "mel": 10,
+      "fir": 5,
+      "abc": null,
+      "covers": ["head"]
+    }
+  },
+  {
+    "name": "Kevlar helmet",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "1",
+      "weight": 0.5,
+      "cost": 100,
+      "fa": 10,
+      "mel": 5,
+      "fir": 5,
+      "abc": null,
+      "covers": ["head"]
+    }
+  },
+  {
+    "name": "Kevlar vest",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "1",
+      "weight": 3.0,
+      "cost": 500,
+      "fa": 10,
+      "mel": 5,
+      "fir": 5,
+      "abc": null,
+      "covers": ["chest", "abdomen"]
+    }
+  },
+  {
+    "name": "Kevlar overall",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "1",
+      "weight": 10.0,
+      "cost": 1500,
+      "fa": 10,
+      "mel": 5,
+      "fir": 5,
+      "abc": null,
+      "covers": ["chest", "abdomen", "rarm", "larm", "rleg", "lleg"]
+    }
+  },
+  {
+    "name": "Riot armor (police)",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "3",
+      "weight": 16.0,
+      "cost": 1500,
+      "fa": 8,
+      "mel": 8,
+      "fir": 8,
+      "abc": null,
+      "covers": ["head", "chest", "abdomen", "rarm", "larm", "rleg", "lleg"]
+    }
+  },
+  {
+    "name": "Bulletproof vest",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "1",
+      "weight": 12.0,
+      "cost": 300,
+      "fa": 8,
+      "mel": 8,
+      "fir": 8,
+      "abc": null,
+      "covers": ["chest", "abdomen"]
+    }
+  },
+  {
+    "name": "Combat suit",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "2",
+      "weight": 3.0,
+      "cost": 200,
+      "fa": 2,
+      "mel": 2,
+      "fir": 5,
+      "abc": null,
+      "covers": ["chest", "abdomen", "rarm", "larm", "rleg", "lleg"]
+    }
+  },
+  {
+    "name": "Protective suit",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": "3",
+      "weight": 12.0,
+      "cost": 5000,
+      "fa": null,
+      "mel": null,
+      "fir": 15,
+      "abc": 15,
+      "covers": ["head", "chest", "abdomen", "rarm", "larm", "rleg", "lleg"]
+    }
+  },
+  {
+    "name": "Fabric",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": null,
+      "weight": null,
+      "cost": null,
+      "fa": 2,
+      "mel": 1,
+      "fir": 2,
+      "abc": null,
+      "covers": []
+    }
+  },
+  {
+    "name": "Leather",
+    "type": "armor",
+    "folder": "ML0zfCRDZuhbw5g5",
+    "system": {
+      "availability": null,
+      "weight": null,
+      "cost": null,
+      "fa": 3,
+      "mel": 5,
+      "fir": 5,
+      "abc": null,
+      "covers": []
+    }
+  }
+]

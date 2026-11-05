@@ -1,0 +1,75 @@
+<section class="spell tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="spell">
+  <div class="flexcol wrapper">
+    <fieldset class="flexcol">
+      <legend>{{ localize (concat "TYPES.Item." document.type) }} {{ localize tab.label }}</legend>
+
+      {{#> formGroup name="KULT.Term.LoreRating" }}
+        {{ formInput systemFields.spell.fields.lr value=system.spell.lr localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.EnduranceCost" }}
+        {{ formInput systemFields.spell.fields.endurance value=system.spell.endurance localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.Equipment" }}
+        {{ formInput systemFields.spell.fields.equipment value=system.spell.equipment localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.MagicalImplements" }}
+        {{ formInput systemFields.spell.fields.implements value=system.spell.implements localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.ProtectiveCircle" }}
+        {{ formInput systemFields.spell.fields.circle value=system.spell.circle localize=true classes="outlined" }}
+      {{/formGroup}}
+    </fieldset>
+
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.Invocation" }}</legend>
+
+      {{ formInput
+        systemFields.spell.fields.invocation
+        value=system.spell.invocation
+        enriched=enrichedInvocation
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.Gestures" }}</legend>
+
+      {{ formInput
+        systemFields.spell.fields.gestures
+        value=system.spell.gestures
+        enriched=enrichedGestures
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.Visualization" }}</legend>
+
+      {{ formInput
+        systemFields.spell.fields.visualization
+        value=system.spell.visualization
+        enriched=enrichedVisualization
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+
+    <fieldset class="flexcol">
+      <legend>{{ localize "KULT.Term.Time" }}</legend>
+
+      {{#> formGroup name="KULT.Term.Duration" }}
+        {{ formInput systemFields.spell.fields.duration value=system.spell.duration localize=true classes="outlined" }}
+      {{/formGroup}}
+
+      {{#> formGroup name="KULT.Term.CastingTime" }}
+        {{ formInput systemFields.spell.fields.castingTime value=system.spell.castingTime localize=true classes="outlined" }}
+      {{/formGroup}}
+    </fieldset>
+  </div>
+</section>

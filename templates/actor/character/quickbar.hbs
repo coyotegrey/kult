@@ -1,0 +1,117 @@
+<section class="quickbar">
+  {{#if settings.quickbar}}
+    {{#each quickbar as |item id|}}
+      {{#if item}}
+
+        <div data-type="slot" data-slot="{{@index}}" draggable="true" data-item-uuid="{{item.uuid}}">
+          <a class="score" data-action="itemRoll"
+            data-item-uuid="{{item.uuid}}"
+            {{#if item.system.projectile}}
+              {{#if (and item.system.auto (equals item.system.fireMode "salvo"))}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.LongSalvo" }}"
+              {{else if (and item.system.auto (equals item.system.fireMode "burst"))}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.ShortBurst" }}"
+              {{else}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.SingleShot" }}"
+              {{/if}}
+            {{else}}
+              data-tooltip="{{item.name}} {{ localize "KULT.Term.Attack" }}"
+            {{/if}}>
+            {{#if (or (equals item.system.fireMode "burst") (equals item.system.fireMode "salvo"))}}
+              {{item.system.autoScore}}
+            {{else}}
+              {{item.system.score}}
+            {{/if}}
+          </a>
+          <a class="damage" data-action="damageRoll"
+            data-item-uuid="{{item.uuid}}"
+            data-tooltip="{{ damageLine item.system.wounds }}">
+            {{#if item.system.projectile}}
+              {{ modifier item.system.projectileBonus }}
+            {{else}}
+              {{ modifier item.system.damageBonus }}
+            {{/if}}
+          </a>
+          {{#if item.system.auto}}
+            <a class="auto" data-action="autoToggle"
+              data-item-uuid="{{item.uuid}}"
+              {{#if (equals item.system.fireMode "salvo")}}
+                data-tooltip="{{localize "KULT.Term.LongSalvo"}}">
+                <i class="fa-regular fa-circle-a"></i>
+              {{else if (equals item.system.fireMode "burst")}}
+                data-tooltip="{{localize "KULT.Term.ShortBurst"}}">
+                <i class="fa-regular fa-circle-3"></i>
+              {{else}}
+                data-tooltip="{{localize "KULT.Term.SingleShot"}}">
+                <i class="fa-regular fa-circle-1"></i>
+              {{/if}}
+            </a>
+          {{/if}}
+          {{#if item.system.magazine.max}}
+            <div class="ammo">
+              <div{{#if (equals item.system.magazine.value item.system.magazine.max)}} class="max-ammo"{{/if}}>
+                {{item.system.magazine.value}}</div>
+              {{#unless (equals item.system.magazine.value item.system.magazine.max)}}
+                <a data-action="reload"
+                  data-item-uuid="{{item.uuid}}"
+                  data-tooltip="{{item.name}} {{ localize "KULT.Term.Reload" }} ({{ localize (lookup @root.config.ammoTypes item.system.ammo) }})"
+                  ><i class="fa-solid fa-rotate-right"></i></a>
+              {{/unless}}
+            </div>
+          {{/if}}
+
+          <img src="{{item.img}}" data-type="slot" data-slot="{{@index}}" data-item-uuid="{{item.uuid}}"/>
+          <h7>{{item.name}}</h7>
+
+          <div class="flexrow">
+            {{#if item.system.wounds.lw}}
+              {{#> formGroup name="KULT.Term.Scr" classes="flex0" }}
+                {{ damageEntry item.system.wounds "scr" }}
+              {{/formGroup}}
+            {{/if}}
+            {{#if item.system.wounds.lw}}
+              {{#> formGroup name="KULT.Term.LW" classes="flex0" }}
+                {{ damageEntry item.system.wounds "lw" }}
+              {{/formGroup}}
+            {{/if}}
+            {{#if item.system.wounds.sw}}
+              {{#> formGroup name="KULT.Term.SW" classes="flex0" }}
+                {{ damageEntry item.system.wounds "sw" }}
+              {{/formGroup}}
+            {{/if}}
+            {{#if item.system.wounds.fw}}
+              {{#> formGroup name="KULT.Term.FW" classes="flex0" }}
+                {{ damageEntry item.system.wounds "fw" }}
+              {{/formGroup}}
+            {{/if}}
+          </div>
+
+          <div class="flexrow">
+            {{#if item.system.mf}}
+              {{#> formGroup name="KULT.Term.MF" classes="flex0" }}
+                {{item.system.mf}}
+              {{/formGroup}}
+            {{/if}}
+
+            {{#if item.system.rn}}
+              {{#> formGroup name="KULT.Term.Rn" classes="flex0" }}
+                {{ length item.system.rn }}
+              {{/formGroup}}
+            {{/if}}
+
+            {{#if item.system.load}}
+              {{#> formGroup name="KULT.Term.Load" classes="flex0" }}
+                {{item.system.load}}
+              {{/formGroup}}
+            {{/if}}
+          </div>
+        </div>
+
+      {{else}}
+        
+        <div data-type="slot" data-slot="{{@index}}">{{ localize "KULT.Message.DragWeapon" }}</div>
+      
+      {{/if}}
+    {{/each}}
+  {{/if}}
+</section>

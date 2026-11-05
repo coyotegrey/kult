@@ -1,0 +1,16 @@
+<div class="dmg-cap flexrow">
+  <div class="flex2">
+    {{#repeat field.max}}
+      {{#if (less this ../field.value)}}
+        <a data-action="removeWound"
+          data-type="{{../type}}"
+          ><i class="fa-solid fa-square"></i></a>
+      {{else}}
+        <a data-action="addWound"
+          data-type="{{../type}}"
+          ><i class="fa-regular fa-square"></i></a>
+      {{/if}}
+    {{/repeat}}
+  </div>
+  <div>{{ localize label }}</div>
+</div>

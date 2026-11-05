@@ -1,0 +1,214 @@
+<section class="equipment tab {{tab.cssClass}} flexcol" data-group="primary" data-tab="equipment">
+  <div class="flexrow">
+    <div class="flexrow search">
+      <input type="search" name="search" class="search-equipment outlined" placeholder="{{localize "KULT.Term.Search"}}">
+    </div>
+    {{#if sortEquipAlpha}}
+      <button type="button" class="icon fa-solid fa-arrow-down-a-z flex0" data-action="equipSortToggle" 
+        data-tooltip="{{ localize "KULT.Message.SortScore" }}" />
+    {{else}}
+      <button type="button" class="icon fa-solid fa-arrow-down-wide-short flex0" data-action="equipSortToggle" 
+        data-tooltip="{{ localize "KULT.Message.SortAlpha" }}" />
+    {{/if}}
+  </div>
+
+  <div class="wrapper flexcol">
+    <div class="weapons">
+      <div class="flexrow">
+        <h5>{{ localize "KULT.Term.Weapons" }}</h5>
+
+        <a class="flex0" data-action="create" 
+          data-type="weapon"
+          data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize "TYPES.Item.weapon" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+
+      <div class="items flexcol">
+        <div class="grid item header">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div>{{ localize "KULT.Term.MF" }}</div>
+          <div>{{ localize "KULT.Term.Rn" }}</div>
+          <div>{{ localize "KULT.Term.Load" }}</div>
+          <div>{{ localize "KULT.Term.Mag" }}</div>
+          <div>{{ localize "KULT.Term.BR" }}</div>
+        </div>
+
+        {{#each weapons as |item id|}}
+          <div class="grid item" draggable="true" data-item-uuid="{{item.uuid}}">
+            <img src="{{item.img}}" data-item-uuid="{{item.uuid}}"/>
+            <div data-tooltip="{{item.name}}">{{item.name}}</div>
+
+            <button type="button" data-action="itemRoll"
+              data-item-uuid="{{item.uuid}}"
+              {{#if item.system.projectile}}
+                {{#if (and item.system.auto (equals item.system.fireMode "salvo"))}}
+                  data-tooltip="{{item.name}} {{ localize "KULT.Term.LongSalvo" }}"
+                {{else if (and item.system.auto (equals item.system.fireMode "burst"))}}
+                  data-tooltip="{{item.name}} {{ localize "KULT.Term.ShortBurst" }}"
+                {{else}}
+                  data-tooltip="{{item.name}} {{ localize "KULT.Term.SingleShot" }}"
+                {{/if}}
+              {{else}}
+                data-tooltip="{{item.name}} {{ localize "KULT.Term.Attack" }}"
+              {{/if}}>
+              {{#if (or (equals item.system.fireMode "burst") (equals item.system.fireMode "salvo"))}}
+                {{item.system.autoScore}}
+              {{else}}
+                {{item.system.score}}
+              {{/if}}
+            </button>
+
+            {{#if item.system.auto}}
+              <a data-action="autoToggle"
+                data-item-uuid="{{item.uuid}}"
+                {{#if (equals item.system.fireMode "salvo")}}
+                  data-tooltip="{{localize "KULT.Term.LongSalvo"}}">
+                  <i class="fa-regular fa-circle-a"></i>
+                {{else if (equals item.system.fireMode "burst")}}
+                  data-tooltip="{{localize "KULT.Term.ShortBurst"}}">
+                  <i class="fa-regular fa-circle-3"></i>
+                {{else}}
+                  data-tooltip="{{localize "KULT.Term.SingleShot"}}">
+                  <i class="fa-regular fa-circle-1"></i>
+                {{/if}}
+              </a>
+            {{else}}
+              <div></div>
+            {{/if}}
+
+            <button type="button" data-action="damageRoll"
+              data-item-uuid="{{item.uuid}}"
+              data-tooltip="{{ damageLine item.system.wounds }}">
+              {{#if item.system.projectile}}
+                {{ modifier item.system.projectileBonus }}
+              {{else}}
+                {{ modifier item.system.damageBonus }}
+              {{/if}}
+            </button>
+
+            <div>{{item.system.mf}}</div>
+            <div>{{#if item.system.rn}}{{ length item.system.rn }}{{/if}}</div>
+            <div>{{item.system.load}}</div>
+            <div class="flexrow tight">
+              {{#if item.system.magazine.max}}
+                <div{{#if (equals item.system.magazine.value item.system.magazine.max)}} class="max-ammo"{{/if}}>
+                  {{item.system.magazine.value}}</div>
+                {{#unless (equals item.system.magazine.value item.system.magazine.max)}}
+                  <a data-action="reload"
+                    data-item-uuid="{{item.uuid}}"
+                    data-tooltip="{{item.name}} {{ localize "KULT.Term.Reload" }} ({{ localize (lookup @root.config.ammoTypes item.system.ammo) }})"
+                    ><i class="fa-solid fa-rotate-right"></i></a>
+                {{/unless}}
+              {{/if}}
+            </div>
+            <div>{{#if item.system.br}}{{ length item.system.br }}{{/if}}</div>
+
+            {{#if (greater item.system.quantity 1)}}
+              <a data-action="quantity" data-item-uuid="{{item.uuid}}">({{item.system.quantity}})</a>
+            {{else}}
+              <div></div>
+            {{/if}}
+
+            {{#if item.system.penalty}}
+              <i data-tooltip="{{ localize "KULT.Message.StrAglLower" }}" class="fa-solid fa-triangle-exclamation"></i>
+            {{else}}
+              <div></div>
+            {{/if}}
+            
+            <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+              <i class="fa-solid fa-ellipsis-vertical"></i></a>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="armor">
+      <div class="flexrow">
+        <h5>{{ localize "KULT.Term.Armor" }}</h5>
+
+        <a class="flex0" data-action="create" 
+          data-type="armor"
+          data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize "TYPES.Item.armor" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+
+      <div class="items flexcol">
+        <div class="grid item header">
+          <div></div>
+          <div></div>
+          <div>{{ localize "KULT.Term.FA" }}</div>
+          <div>{{ localize "KULT.Term.Mel" }}</div>
+          <div>{{ localize "KULT.Term.Fir" }}</div>
+          <div>{{ localize "KULT.Term.ABC" }}</div>
+          <div>{{ localize "KULT.Term.Covers" }}</div>
+          <div>{{ localize "KULT.Term.Worn" }}</div>
+        </div>
+
+        {{#each armor as |item id|}}
+          <div class="grid item" draggable="true" data-item-uuid="{{item.uuid}}">
+            <img src="{{item.img}}" data-item-uuid="{{item.uuid}}"/>
+            <div data-tooltip="{{item.name}}">{{item.name}}</div>
+
+            <div>{{#if item.system.fa}}{{item.system.fa}}{{else}}-{{/if}}</div>
+            <div>{{#if item.system.mel}}{{item.system.mel}}{{else}}-{{/if}}</div>
+            <div>{{#if item.system.fir}}{{item.system.fir}}{{else}}-{{/if}}</div>
+            <div>{{#if item.system.abc}}{{item.system.abc}}{{else}}-{{/if}}</div>
+            <div data-tooltip="{{ coverage item.system.covers }}">{{ coverage item.system.covers }}</div>
+
+            <div>
+              {{#if item.system.worn}}
+                <a data-tooltip="{{ localize "KULT.Term.Remove" }}" 
+                  data-action="equipItem" data-item-uuid="{{item.uuid}}"><i class="fa-regular fa-circle-check"></i></a>
+              {{else}}
+                <a data-tooltip="{{ localize "KULT.Term.Wear" }}" 
+                  data-action="equipItem" data-item-uuid="{{item.uuid}}"><i class="fa-regular fa-circle"></i></a>
+              {{/if}}
+            </div>
+
+            {{#if (greater item.system.quantity 1)}}
+              <a data-action="quantity" data-item-uuid="{{item.uuid}}">({{item.system.quantity}})</a>
+            {{else}}
+              <div></div>
+            {{/if}}
+            
+            <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+              <i class="fa-solid fa-ellipsis-vertical"></i></a>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="equipment">
+      <div class="flexrow">
+        <h5>{{ localize "KULT.Term.Equipment" }}</h5>
+
+        <a class="flex0" data-action="create" 
+          data-type="equipment"
+          data-tooltip="{{ localize "KULT.Term.Create" }} {{ localize "TYPES.Item.equipment" }}"
+          ><i class="fas fa-square-plus"></i></a>
+      </div>
+
+      <div class="columns items">
+        {{#each equipment as |item id|}}
+          <div class="grid item" draggable="true" data-item-uuid="{{item.uuid}}">
+            <img src="{{item.img}}" data-item-uuid="{{item.uuid}}"/>
+            <div data-tooltip="{{item.name}}">{{item.name}}</div>
+
+            {{#if (greater item.system.quantity 1)}}
+              <a data-action="quantity" data-item-uuid="{{item.uuid}}">({{item.system.quantity}})</a>
+            {{else}}
+              <div></div>
+            {{/if}}
+            
+            <a class="menu-button" title="{{ localize "KULT.Term.Options" }}">
+              <i class="fa-solid fa-ellipsis-vertical"></i></a>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>

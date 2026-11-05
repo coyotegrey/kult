@@ -1,0 +1,123 @@
+<section class="details tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="flexcol wrapper">
+    {{#> equipment}}
+      <fieldset class="flexcol">
+        <legend>{{ localize "KULT.Term.Score" }}</legend>
+
+        {{#> formGroup name="KULT.Term.Skill" }}
+          <select name="system.skill" class="outlined">
+            {{selectOptions skills selected=system.skill localize=true}}
+          </select>
+        {{/formGroup}}
+
+        {{#if document.parent}}
+          {{#> formGroup name="KULT.Term.MartialArt" }}
+            {{ formInput systemFields.ma value=system.ma localize=true choices=martialArts classes="outlined" }}
+          {{/formGroup}}
+
+          {{#if this.system.skill}}
+            {{#> formGroup name="KULT.Term.Score"}}
+              {{system.score}}
+            {{/formGroup}}
+          {{else}}
+            {{#> formGroup name="KULT.Term.Score" }}
+              {{ formInput systemFields.score value=system.score localize=true classes="outlined" }}
+            {{/formGroup}}
+          {{/if}}
+        {{/if}}
+      </fieldset>
+
+      <fieldset class="flexcol">
+        <legend>{{ localize "KULT.Term.Options" }}</legend>
+
+        {{#> formGroup name="KULT.Term.Caliber" }}
+          {{ formInput systemFields.caliber value=system.caliber localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Magazine"}}
+          {{ formInput systemFields.magazine.fields.max value=system.magazine.max classes="outlined" }}
+        {{/formGroup}}
+
+        {{#unless system.auto}}
+          {{#> formGroup name="KULT.Term.MaxFiringSpd" }}
+            {{ formInput systemFields.mf value=system.mf localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{/unless}}
+
+        {{#> formGroup name="KULT.Term.Auto" }}
+          {{ formInput systemFields.auto value=system.auto localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.LoadTime" }}
+          {{ formInput systemFields.load value=system.load localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Range" }}
+          {{ formInput systemFields.rn value=system.rn localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.BlastRadius" }}
+          {{ formInput systemFields.br value=system.br localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.Entangle" }}
+          {{ formInput systemFields.entangle value=system.entangle localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Term.ImprovisedWeapon" }}
+          {{ formInput systemFields.improvised value=system.improvised classes="outlined" }}
+        {{/formGroup}}
+      </fieldset>
+
+      <fieldset class="flexcol">
+        <legend>{{ localize "KULT.Term.Wounds" }}</legend>
+
+        {{#if system.wounds.heavy}}
+          {{#> formGroup name="KULT.Term.Medium" }}
+            {{ formInput systemFields.wounds.fields.lw value=system.wounds.lw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{else}}
+          {{#> formGroup name="KULT.Term.Light" }}
+            {{ formInput systemFields.wounds.fields.lw value=system.wounds.lw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if system.wounds.heavy}}
+          {{#> formGroup name="KULT.Term.Heavy" }}
+            {{ formInput systemFields.wounds.fields.sw value=system.wounds.sw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{else}}
+          {{#> formGroup name="KULT.Term.Serious" }}
+            {{ formInput systemFields.wounds.fields.sw value=system.wounds.sw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#if system.wounds.heavy}}
+          {{#> formGroup name="KULT.Term.Destroyed" }}
+            {{ formInput systemFields.wounds.fields.fw value=system.wounds.fw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{else}}
+          {{#> formGroup name="KULT.Term.Fatal" }}
+            {{ formInput systemFields.wounds.fields.fw value=system.wounds.fw localize=true classes="outlined" }}
+          {{/formGroup}}
+        {{/if}}
+
+        {{#> formGroup name="KULT.Term.HeavyWeapon" }}
+          {{ formInput systemFields.wounds.fields.heavy value=system.wounds.heavy localize=true classes="outlined" }}
+        {{/formGroup}}
+      </fieldset>
+
+      <fieldset class="flexcol">
+        <legend>{{ localize "KULT.Term.Requirements" }}</legend>
+
+        {{#> formGroup name="KULT.Ability.str.long" }}
+          {{ formInput systemFields.str value=system.str localize=true classes="outlined" }}
+        {{/formGroup}}
+
+        {{#> formGroup name="KULT.Ability.agl.long" }}
+          {{ formInput systemFields.agl value=system.agl localize=true classes="outlined" }}
+        {{/formGroup}}
+      </fieldset>
+    {{/equipment}}
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<section class="effects tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="effects">
+  {{#if (equals document.documentName "Actor")}}
+    <h6>{{ localize "KULT.Term.StatusEffects" }}</h6>
+    <div class="columns statuses">
+      {{#each statusEffects as |status|}}
+        <div class="grid status {{#if (contains @root.actor.statuses status.id)}}active{{/if}}">
+          <img src="{{status.img}}" data-tooltip="{{ localize status.name }}" />
+          <div>{{ localize status.name }}</div>
+          <a data-action="statusToggle" 
+            data-tooltip="{{localize "KULT.Term.Toggle"}}" data-status-id="{{status.id}}">
+            <i class="fas {{#if (contains @root.actor.statuses status.id)}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+  <div class="wrapper flexcol">
+    {{#each effects as |section sid|}}
+      <fieldset>
+        <legend class="flexrow">
+          <div>{{ localize section.label }}</div>
+          <a class="flex0" data-action="effectCreate" 
+            data-parent-id="{{@root.document.id}}" data-effect-type="{{section.type}}" 
+            data-tooltip="{{localize "DOCUMENT.Create" type="Effect"}}">
+            <i class="fas fa-square-plus"></i></a>
+        </legend>
+
+        {{#each section.effects as |effect|}}
+          <div class="flexrow" draggable="true" 
+            data-effect-id="{{ effect.id }}" 
+            data-entry-id="{{ effect.id }}"
+            data-item-name="{{ effect.name }}"
+            {{#if effect.parentId}}data-parent-id="{{ effect.parentId }}"{{/if}}>
+            <a data-action="effectEdit" data-effect-id="{{effect.id}}" data-parent-id="{{effect.parent.id}}"
+              data-tooltip="<img src='{{effect.img}}' width='60' />{{effect.enrichedDescription}}"
+              >{{effect.name}} ({{effect.sourceName}})</a>
+            <a class="flex0" data-action="effectToggle" 
+              data-tooltip="{{localize "KULT.Term.Toggle"}}" data-effect-id="{{effect.id}}" 
+              data-parent-id="{{effect.parent.id}}">
+              <i class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+            <a class="flex0" data-action="effectDelete" 
+              data-tooltip="{{localize "DOCUMENT.Delete" type="Effect"}}" 
+              data-effect-id="{{effect.id}}" data-parent-id="{{effect.parent.id}}">
+              <i class="fas fa-trash"></i></a>
+          </div>
+        {{/each}}
+      </fieldset>
+    {{/each}}
+  </div>
+</section>

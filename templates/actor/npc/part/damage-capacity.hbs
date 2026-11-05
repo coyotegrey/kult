@@ -1,0 +1,19 @@
+<div class="dmg-cap flexcol tight">
+  <div class="flexrow">
+    <label class="flex3">{{ localize label }}</label>
+    {{ formInput spec.fields.max value=field.max }}
+  </div>
+  <div>
+    {{#repeat field.max}}
+      {{#if (less this ../field.value)}}
+        <a data-action="removeWound"
+          data-type="{{../type}}"
+          ><i class="fa-solid fa-square"></i></a>
+      {{else}}
+        <a data-action="addWound"
+          data-type="{{../type}}"
+          ><i class="fa-regular fa-square"></i></a>
+      {{/if}}
+    {{/repeat}}
+  </div>
+</div>

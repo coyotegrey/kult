@@ -1,0 +1,25 @@
+<section class="description tab flexcol {{tab.cssClass}}" data-group="primary" data-tab="description">
+  {{#> formGroup name="KULT.Term.Quantity" }}
+    {{ formInput systemFields.quantity value=system.quantity classes="outlined" }}
+  {{/formGroup}}
+
+  {{#if document.parent}}
+    {{#> formGroup name="KULT.Term.Worn" }}
+      {{ formInput systemFields.worn value=system.worn localize=true classes="outlined" }}
+    {{/formGroup}}
+  {{/if}}
+
+  <hr />
+
+  <div class="flexcol wrapper">
+    <fieldset>
+      {{ formInput
+        systemFields.description
+        value=system.description
+        enriched=enrichedDescription
+        toggled=true
+        disabled=(not editable)
+      }}
+    </fieldset>
+  </div>
+</section>
