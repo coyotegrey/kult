@@ -494,7 +494,7 @@ class KultActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
 
     // adjust polaroid caption
-    const polaroidWidth = 190;
+    const polaroidWidth = 185;
     let captionSize = 24;
     let subCaptionSize = 18;
     let capWidth = 500;

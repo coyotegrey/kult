@@ -669,6 +669,12 @@
   header {
     grid-row: span 3;
     align-self: baseline;
+
+    > div:last-child {
+      input {
+        text-align: right;
+      }
+    }
   }
 
   .quickbar:empty {
@@ -778,6 +784,21 @@
       z-index: 10;
     }
   }
+
+  /* .monitor-screen + div {
+    margin-top: -95px;
+    height: 85px;
+    z-index: 10;
+
+    a {
+      background: black;
+    }
+
+    > div > div:nth-child(2) {
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+    }
+  } */
 }
 
 .kult.npc .window-content {
