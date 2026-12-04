@@ -2,3 +2,6 @@ sync.sh
 kult.lock
 /import/
 *.clip
+*.log
+LOG*
+LOCK
