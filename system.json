@@ -15,9 +15,9 @@
   "version": "#{VERSION}#",
   "compatibility": {
     "minimum": 14,
-    "verified": "14.368"
+    "verified": "14.371"
   },
-  "esmodules": ["module/kult.mjs"],
+  "esmodules": ["system/kult.mjs"],
   "styles": ["styles/kult-styles.css"],
   "languages": [
     {

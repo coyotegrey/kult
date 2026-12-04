@@ -1,8 +1,8 @@
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/coyotegrey/kult?style=for-the-badge)
-![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%2Fmodule.json&label=Foundry%20Min%20Version&query=$.compatibility.minimum&colorB=orange&style=for-the-badge)
-![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%2Fmodule.json&label=Foundry%20Verified&query=$.compatibility.verified&colorB=orange&style=for-the-badge)  
-![License](https://img.shields.io/github/license/coyotegrey/kult?style=for-the-badge) ![GitHub Releases](https://img.shields.io/github/downloads/coyotegrey/kult/latest/module.zip?style=for-the-badge)
-![GitHub All Releases](https://img.shields.io/github/downloads/coyotegrey/kult/module.zip?style=for-the-badge&label=Downloads+total)
+![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%system.json&label=Foundry%20Min%20Version&query=$.compatibility.minimum&colorB=orange&style=for-the-badge)
+![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%system.json&label=Foundry%20Verified&query=$.compatibility.verified&colorB=orange&style=for-the-badge)  
+![License](https://img.shields.io/github/license/coyotegrey/kult?style=for-the-badge) ![GitHub Releases](https://img.shields.io/github/downloads/coyotegrey/kult/latest/system.zip?style=for-the-badge)
+![GitHub All Releases](https://img.shields.io/github/downloads/coyotegrey/kult/system.zip?style=for-the-badge&label=Downloads+total)
 
 # Kult: Death is Only the Beginning
 
