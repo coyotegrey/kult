@@ -1,0 +1,290 @@
+[
+  {
+    "name": "Animal enmity",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Bad luck",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Bad reputation",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Curse",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Death wish",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Depression",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Drug addiction",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Egotist",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Fanaticism",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Forgotten",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Reckless gambler",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Greed",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Habitual liar",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Haunted",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Persecuted",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Innocently blamed",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Intolerance",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Maimed",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Mania",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Manic-depressive",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 20
+    }
+  },
+  {
+    "name": "Mental compulsion",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Mental constriction",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Mistaken identity",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Mortal enemy",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Nightmares",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Oath of revenge",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Paranoia",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Phobia",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Rationalist",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Schizophrenia",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 20
+    }
+  },
+  {
+    "name": "Sexual neurosis",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Sexually tantalizing",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 10
+    }
+  },
+  {
+    "name": "Split personality",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Touchy",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  },
+  {
+    "name": "Unwilling medium",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 15
+    }
+  },
+  {
+    "name": "Wanted",
+    "type": "disadvantage",
+    "folder": "Nl2M6qI6qx0lBbjX",
+    "system": {
+      "points": 5
+    }
+  }
+]
