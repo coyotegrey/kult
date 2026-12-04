@@ -25,7 +25,7 @@ This is an unofficial fan work of an out-of-print roleplaying game. It has no co
 - Works with macro hot bar.
 - Helper tool for Accidents.
 
-**Required versions:**
+## Required versions
 
 - Kult v0.0.1 and newer: Foundry VTT v14+ (verified 14.371)
 
