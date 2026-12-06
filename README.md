@@ -46,7 +46,7 @@ Not yet. TBD
 
 ## Translations
 
-If you are interested in translating my module, simply make a new Pull Request with your changes, or contact me on Discord.
+If you are interested in translating my system, simply make a new Pull Request with your changes, or contact me on Discord.
 
 ## Contact
 
