@@ -1,7 +1,7 @@
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/coyotegrey/kult?style=for-the-badge)
 ![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%2Fsystem.json&label=Foundry%20Min%20Version&query=$.compatibility.minimum&colorB=orange&style=for-the-badge)
 ![Foundry Core Compatible Version](https://img.shields.io/badge/dynamic/json.svg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoyotegrey%2Fkult%2Fmaster%2Fsystem.json&label=Foundry%20Verified&query=$.compatibility.verified&colorB=orange&style=for-the-badge)  
-![License](https://img.shields.io/github/license/coyotegrey/kult?style=for-the-badge) ![GitHub Releases](https://img.shields.io/github/downloads/coyotegrey/kult/latest/module.zip?style=for-the-badge)
+![License](https://img.shields.io/github/license/coyotegrey/kult?style=for-the-badge) ![GitHub Releases](https://img.shields.io/github/downloads/coyotegrey/kult/latest/system.zip?style=for-the-badge)
 ![GitHub All Releases](https://img.shields.io/github/downloads/coyotegrey/kult/system.zip?style=for-the-badge&label=Downloads+total)
 
 # Kult: Death is Only the Beginning
@@ -57,5 +57,8 @@ If you wish to contact me for any reason, reach me out on Discord using my tag: 
 * Thanks to Gunilla Jonsson, Michael Petersén, and everyone at Metropolis Ltd. for making the best horror game ever.
 
 ## License
+
+
+Token Action HUD Invincible is a module for Foundry VTT by coyotegrey and is licensed under an [MIT License](https://github.com/coyotegrey/token-action-hud-invincible/blob/master/LICENSE).
 
 This work is licensed under Foundry Virtual Tabletop [EULA - Limited License for Package Development from March 2, 2023](https://foundryvtt.com/article/license/).
